@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7faf7">
+  <title>National ICT Award-2026</title>
+  <link rel="stylesheet" href="Pyidaungsu.ttf">
+
+  <style>
+    /* ============================================================
+   BASE
+============================================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @font-face {
+      font-family: "Pyidaungsu";
+      src: url("fonts/Pyidaungsu.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    body {
+      background: #f7faf7;
+      font-family: "Pyidaungsu", "Plus Jakarta Sans", "Noto Sans Myanmar", Arial, sans-serif;
+      color: #203b32;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --ink: #203b32;
+      --leaf: #607d68;
+      --deep: #294b3d;
+      --gold: #b79d62;
+      --gold2: #c6ac70;
+      --paper: #ffffff;
+      --line: #e0e8df;
+    }
+
+    /* ============================================================
+   TOPBAR — FULL WIDTH (edge to edge, left to right end)
+============================================================ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      /* FULL width, no max-width cap */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 26px;
+      background: rgba(255, 255, 255, .88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      flex: none;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      box-shadow: 0 3px 10px rgba(32, 59, 50, .12);
+      transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .brand:hover img {
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+    .brand b {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+      line-height: 1.3;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--leaf);
+      font-size: 11px;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+    }
+
+    /* Nav links */
+    .topbar nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .topbar nav a {
+      position: relative;
+      padding: 8px 14px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: var(--leaf);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+      transition: color .3s ease, background .3s ease;
+    }
+
+    .topbar nav a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 5px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .topbar nav a:hover {
+      color: var(--ink);
+      background: #f3f7f2;
+    }
+
+    .topbar nav a:hover::after,
+    .topbar nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    .topbar nav a.active {
+      color: var(--ink);
+    }
+
+    /* 3 round logo badges */
+    .topbar-logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+
+    .topbar-logos a {
+      display: block;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      /* ROUND */
+      overflow: hidden;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(32, 59, 50, .14);
+      transition: transform .35s cubic-bezier(.34, 1.56, .64, 1),
+        box-shadow .35s ease,
+        border-color .35s ease;
+    }
+
+    .topbar-logos a img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .topbar-logos a:hover {
+      transform: translateY(-4px) scale(1.12);
+      border-color: var(--gold2);
+      box-shadow: 0 8px 18px rgba(183, 157, 98, .35);
+    }
+
+    /* Topbar responsive */
+    @media (max-width: 900px) {
+      .topbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 8px;
+        padding: 10px 16px;
+      }
+
+      .topbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .topbar nav a {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand b {
+        font-size: 12.5px;
+      }
+
+      .brand small {
+        font-size: 10px;
+      }
+
+      .topbar-logos a {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    /* ============================================================
+   HERO + FLOATING PHOTOS
+============================================================ */
+    .nct-hero {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 20px 60px;
+      text-align: center;
+    }
+
+    /* --- TALL FLOATING PHOTO FRAMES (always visible) --- */
+    .nct-photo {
+      position: absolute;
+      top: 58%;
+      width: 230px;
+      height: 380px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 5px solid #fff;
+      box-shadow: 0 18px 44px rgba(32, 59, 50, .20);
+      z-index: 1;
+      transform-style: preserve-3d;
+      perspective: 600px;
+    }
+
+    .nct-photo-left {
+      left: 10px;
+      transform: translateY(-50%) rotate(-4deg);
+    }
+
+    .nct-photo-right {
+      right: 10px;
+      transform: translateY(-50%) rotate(4deg);
+    }
+
+    .nct-photo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      animation: nctFloat 5.5s ease-in-out infinite;
+      transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .nct-photo-right .nct-photo-inner {
+      animation-duration: 6.5s;
+      animation-delay: 1s;
+    }
+
+    /* Layer 1: blurred backdrop fill */
+    .nct-photo-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .nct-photo-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(14px) saturate(1.15) brightness(1.06);
+      transform: scale(1.15);
+    }
+
+    .nct-photo-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, .55));
+    }
+
+    /* Layer 2: FULL original image, contained — always fits */
+    .nct-photo-img {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .nct-photo-img img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(32, 59, 50, .18);
+      transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .nct-photo:hover .nct-photo-img img {
+      transform: scale(1.06);
+    }
+
+    .nct-photo::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 24px;
+      border: 1px solid rgba(183, 157, 98, .35);
+      z-index: -1;
+    }
+
+    .nct-photo-shine {
+      position: absolute;
+      top: -60%;
+      left: -90%;
+      width: 55%;
+      height: 220%;
+      background: linear-gradient(115deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, .75) 50%,
+          rgba(255, 255, 255, 0) 100%);
+      transform: rotate(18deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .nct-photo-shine.is-flashing {
+      animation: nctShine .9s ease-out 1;
+    }
+
+    .nct-photo.is-flash {
+      animation: nctFlashGlow .9s ease-out 1;
+    }
+
+    @keyframes nctFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      25% {
+        transform: translateY(-9px) rotate(1deg);
+      }
+
+      75% {
+        transform: translateY(7px) rotate(-1deg);
+      }
+    }
+
+    @keyframes nctShine {
+      0% {
+        left: -90%;
+      }
+
+      100% {
+        left: 150%;
+      }
+    }
+
+    @keyframes nctFlashGlow {
+      0% {
+        box-shadow: 0 18px 44px rgba(32, 59, 50, .20);
+      }
+
+      35% {
+        box-shadow: 0 0 0 6px rgba(255, 248, 224, .9), 0 0 60px 18px rgba(183, 157, 98, .55), 0 18px 44px rgba(32, 59, 50, .20);
+      }
+
+      100% {
+        box-shadow: 0 18px 44px rgba(32, 59, 50, .20);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nct-hero {
+        padding: 300px 20px 60px;
+      }
+
+      .nct-photo {
+        width: 140px;
+        height: 230px;
+        top: 40px;
+      }
+
+      .nct-photo-left {
+        left: 16px;
+        transform: rotate(-5deg);
+      }
+
+      .nct-photo-right {
+        right: 16px;
+        transform: rotate(5deg);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nct-hero {
+        padding: 250px 14px 50px;
+      }
+
+      .nct-photo {
+        width: 115px;
+        height: 190px;
+        border-width: 4px;
+      }
+
+      .nct-photo-img {
+        padding: 8px;
+      }
+    }
+
+    /* ============================================================
+   TITLE SECTION
+============================================================ */
+    .nct-logo-frame {
+      position: relative;
+      width: 230px;
+      height: 125px;
+      margin: 0 auto 22px;
+      padding: 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 8px 22px rgba(32, 59, 50, .09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: nctFloat 4.5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .nct-logo-frame::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -80%;
+      width: 60%;
+      height: 220%;
+      background: linear-gradient(115deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, .55) 50%,
+          rgba(255, 255, 255, 0) 100%);
+      transform: rotate(18deg);
+      animation: nctShine 5s ease-in-out infinite;
+    }
+
+    .nct-logo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .nct-kicker {
+      margin: 0 0 13px;
+      color: #81927f;
+      font: 700 9px Arial, sans-serif;
+      letter-spacing: 2.5px;
+      opacity: 0;
+      animation: nctSpread 1.1s ease .35s forwards;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes nctSpread {
+      from {
+        opacity: 0;
+        letter-spacing: .5px;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        letter-spacing: 2.5px;
+        transform: translateY(0);
+      }
+    }
+
+    .nct-title {
+      margin: 0;
+      font-size: clamp(24px, 3.5vw, 35px);
+      font-weight: 800;
+      line-height: 1.5;
+      background: linear-gradient(90deg,
+          var(--ink) 0%, var(--deep) 35%, var(--gold) 50%, var(--deep) 65%, var(--ink) 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: nctGradient 6s linear infinite, nctRise .9s cubic-bezier(.22, 1, .36, 1) .2s forwards;
+      position: relative;
+      z-index: 2;
+    }
+
+    .nct-subtitle {
+      display: block;
+      margin-top: 5px;
+      color: var(--leaf);
+      font-size: clamp(13px, 2vw, 18px);
+      font-weight: 600;
+      -webkit-text-fill-color: var(--leaf);
+    }
+
+    .nct-subtitle-mm {
+      display: block;
+      margin-top: 4px;
+      color: var(--deep);
+      font-size: 22px;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+      -webkit-text-fill-color: var(--deep);
+    }
+
+    @keyframes nctGradient {
+      from {
+        background-position: 0% 0;
+      }
+
+      to {
+        background-position: 220% 0;
+      }
+    }
+
+    @keyframes nctRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nct-deco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 17px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .nct-deco-line {
+      width: 45px;
+      height: 1px;
+      background: var(--gold2);
+      transform: scaleX(0);
+      animation: nctDraw .8s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+
+    .nct-deco-line:first-child {
+      transform-origin: right;
+      animation-delay: .55s;
+    }
+
+    .nct-deco-line:last-child {
+      transform-origin: left;
+      animation-delay: .55s;
+    }
+
+    .nct-deco-star {
+      color: var(--gold);
+      opacity: 0;
+      animation: nctPulse 2.2s ease-in-out .8s infinite, nctPop .5s ease .7s forwards;
+    }
+
+    @keyframes nctDraw {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes nctPop {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes nctPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.45);
+        opacity: .55;
+      }
+    }
+
+    /* ============================================================
+   SCROLL REVEAL
+============================================================ */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .8s cubic-bezier(.22, 1, .36, 1),
+        transform .8s cubic-bezier(.22, 1, .36, 1);
+      transition-delay: var(--d, 0s);
+      will-change: opacity, transform;
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+   RULES SECTION
+============================================================ */
+    .nct-rules-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 50px 20px 40px;
+    }
+
+    .nct-rules-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .nct-rules-kicker {
+      display: inline-block;
+      color: var(--gold);
+      font: 700 9px Arial, sans-serif;
+      letter-spacing: 2.5px;
+      margin-bottom: 8px;
+    }
+
+    .nct-rules-heading h2 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .nct-rules-heading h2 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--gold), #d9c489);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nct-rules-heading p {
+      margin-top: 8px;
+      color: #6f8274;
+      font-size: 14px;
+      max-width: 560px;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+    }
+
+    .nct-rules-number {
+      font-size: clamp(46px, 7vw, 72px);
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px #d8e3d6;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .nct-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 26px;
+    }
+
+    .nct-rules-card {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 26px;
+      box-shadow: 0 10px 26px rgba(32, 59, 50, .06);
+      overflow: hidden;
+      transition: transform .45s cubic-bezier(.22, 1, .36, 1),
+        box-shadow .45s ease,
+        border-color .45s ease;
+    }
+
+    .nct-rules-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), #e6d7ae, var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .nct-rules-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 44px rgba(32, 59, 50, .13);
+      border-color: #cfe0cc;
+    }
+
+    .nct-rules-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .nct-rules-advanced {
+      border-color: #e9e2cd;
+    }
+
+    .nct-rules-advanced::before {
+      background: linear-gradient(90deg, var(--gold), #f0e6c8, var(--gold));
+    }
+
+    .nct-rules-card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nct-rules-icon {
+      flex: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--deep), #3f6a56);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 6px 14px rgba(32, 59, 50, .25);
+      transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .nct-rules-advanced .nct-rules-icon {
+      background: linear-gradient(135deg, var(--gold), #8f7a3f);
+    }
+
+    .nct-rules-card:hover .nct-rules-icon {
+      transform: rotate(-8deg) scale(1.12);
+    }
+
+    .nct-rules-label {
+      display: block;
+      color: var(--gold);
+      font: 700 8.5px Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .nct-rules-card-header h3 {
+      margin-top: 4px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+    }
+
+    .nct-rules-divider {
+      height: 1px;
+      margin: 20px 0;
+      background: linear-gradient(90deg, var(--line), transparent);
+    }
+
+    .nct-rules-intro {
+      color: #6f8274;
+      font-size: 13.5px;
+      line-height: 1.75;
+      margin-bottom: 20px;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+    }
+
+    .nct-event {
+      display: flex;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      background: #fbfdfb;
+      transition: transform .4s cubic-bezier(.22, 1, .36, 1),
+        box-shadow .4s ease,
+        border-color .4s ease;
+    }
+
+    .nct-event:hover {
+      transform: translateX(6px);
+      border-color: #cfe0cc;
+      box-shadow: 0 10px 22px rgba(32, 59, 50, .08);
+    }
+
+    .nct-event-number {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 13px;
+      border: 1px dashed var(--gold2);
+      background: #fdfaf1;
+      transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .nct-event:hover .nct-event-number {
+      transform: rotate(360deg);
+      border-style: solid;
+    }
+
+    .nct-event-tag {
+      display: inline-block;
+      color: var(--gold);
+      font: 700 8px Arial, sans-serif;
+      letter-spacing: 1.8px;
+      margin-bottom: 5px;
+    }
+
+    .nct-event-content h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--deep);
+      margin-bottom: 6px;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+    }
+
+    .nct-event-content p {
+      color: #6f8274;
+      font-size: 13px;
+      line-height: 1.7;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+    }
+
+    .nct-website-event {
+      position: relative;
+      padding: 22px 18px;
+      border: 1px solid #e9e2cd;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fdfaf1, #ffffff);
+      margin-bottom: 18px;
+      text-align: center;
+      overflow: hidden;
+      transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease;
+    }
+
+    .nct-website-event:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(183, 157, 98, .16);
+    }
+
+    .nct-website-icon {
+      font-size: 26px;
+      color: var(--gold);
+      margin: 10px 0 8px;
+    }
+
+
+    .nct-website-tag {
+      display: inline-block;
+      color: var(--gold);
+      font: 700 8px Arial, sans-serif;
+      letter-spacing: 1.8px;
+    }
+
+    .nct-website-event h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--deep);
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+    }
+
+    .nct-website-event p {
+      margin-top: 8px;
+      color: #6f8274;
+      font-size: 13px;
+      line-height: 1.75;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+    }
+
+    .nct-criteria {
+      margin-bottom: 18px;
+    }
+
+    .nct-criteria-title {
+      display: block;
+      color: #81927f;
+      font: 700 9px Arial, sans-serif;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .nct-criteria-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbfdfb;
+      color: var(--deep);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity .6s ease var(--d, 0s), transform .6s ease var(--d, 0s),
+        background .35s ease, border-color .35s ease;
+    }
+
+    .is-visible .nct-criteria-item {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .nct-criteria-item:hover {
+      background: #fdfaf1;
+      border-color: #e6d7ae;
+    }
+
+    .nct-criteria-item span {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--gold), #8f7a3f);
+      color: #fff;
+      font-size: 11px;
+      transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .nct-criteria-item:hover span {
+      transform: scale(1.25);
+    }
+
+    .nct-rule-note {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #f0e3c4;
+      background: #fdfaf1;
+    }
+
+    .nct-rule-note-icon {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      animation: nctBounce 2.4s ease-in-out infinite;
+    }
+
+    @keyframes nctBounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .nct-rule-note strong {
+      display: block;
+      color: var(--deep);
+      font-size: 12.5px;
+      margin-bottom: 3px;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+    }
+
+    .nct-rule-note p {
+      color: #7d7360;
+      font-size: 12.5px;
+      line-height: 1.7;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+    }
+
+    /* ============================================================
+   ACCESSIBILITY
+============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      [data-reveal],
+      .nct-criteria-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .nct-kicker,
+      .nct-title,
+      .nct-deco-star {
+        opacity: 1 !important;
+      }
+
+      .nct-deco-line {
+        transform: scaleX(1) !important;
+      }
+    }
+  </style>
+</head>
+
+<body data-page="home" id="top">
+
+  <!-- ================= TOPBAR (nav + brand + 3 round logos) ================= -->
+  <header class="topbar">
+
+    <a class="brand" href="index.html">
+      <img src="assets/images/school.png" alt="ကျောင်းအမှတ်တံဆိပ်">
+      <span>
+        <b>ဂီတ ကကွက်ပုံစံများ</b>
+        <small>နဝမတန်း ဂီတသင်ခန်းစာ</small> 
+      </span>
+    </a>
+
+    <nav aria-label="ပင်မလမ်းညွှန်">
+      <a class="active" href="index.html">ပင်မစာမျက်နှာ</a>
+      <a href="lesson.html">သင်ခန်းစာများ</a>
+      <a href="about.html">အဖွဲ့အကြောင်း</a>
+    </nav>
+
+    <div class="topbar-logos" aria-label="အမှတ်တံဆိပ်များ">
+      <a href="https://www.moe.gov.mm/en/content/department-basic-education" title="ပညာရေးဝန်ကြီးဌာန">
+        <img src="assets/images/m1.png" alt="ကျောင်းအမှတ်တံဆိပ် ၁">
+      </a>
+      <a href="https://mcea.org.mm/home" title="MCEA">
+        <img src="assets/images/m2.jpg" alt="အမှတ်တံဆိပ် ၂">
+      </a>
+      <a href="ict.html" title="ICT Award">
+        <img src="assets/images/m3.jpg" alt="အမှတ်တံဆိပ် ၃">
+      </a>
+    </div>
+
+  </header>
+
+  <!-- ================= HERO + FLOATING PHOTOS ================= -->
+  <section class="nct-hero" id="nct-hero">
+
+    <!-- LEFT TALL FLOATING PHOTO -->
+    <div class="nct-photo nct-photo-left" data-parallax="-18">
+      <div class="nct-photo-inner">
+        <div class="nct-photo-bg">
+          <img src="assets/images/m1.png" alt="">
+        </div>
+        <div class="nct-photo-img">
+          <img src="assets/images/m1.png" alt="Competition photo 1">
+        </div>
+        <div class="nct-photo-shine"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT TALL FLOATING PHOTO -->
+    <div class="nct-photo nct-photo-right" data-parallax="18">
+      <div class="nct-photo-inner">
+        <div class="nct-photo-bg">
+          <img src="assets/images/m2.jpg" alt="">
+        </div>
+        <div class="nct-photo-img">
+          <img src="assets/images/m2.jpg" alt="Competition photo 2">
+        </div>
+        <div class="nct-photo-shine"></div>
+      </div>
+    </div>
+
+    <!-- LOGO -->
+    <div class="nct-logo-frame">
+      <img src="assets/images/m3.jpg" alt="National Digital Awards">
+    </div>
+
+    <!-- LABEL -->
+    <p class="nct-kicker"> OFFICIAL COMPETITION 2026 </p>
+
+    <!-- TITLE -->
+    <h1 class="nct-title">
+      National ICT Award-2026
+      <span class="nct-subtitle">(Education Project &amp; Skills Competition)</span>
+      <span class="nct-subtitle-mm">ပြိုင်ပွဲ</span>
+    </h1>
+
+    <!-- DECORATIVE LINE -->
+    <div class="nct-deco">
+      <span class="nct-deco-line"></span>
+      <span class="nct-deco-star"></span>
+      <span class="nct-deco-line"></span>
+    </div>
+
+  </section>
+
+  <!-- ================= COMPETITION RULES ================= -->
+  <section class="nct-rules-section" id="competition-rules">
+
+    <div class="nct-rules-heading" data-reveal>
+      <div>
+        <span class="nct-rules-kicker">COMPETITION STRUCTURE · 2026</span>
+        <h1 style="font-family: 'Pyidaungsu', sans-serif;">
+          ပြိုင်ပွဲဝင်အဆင့်များနှင့်
+        </h1>
+
+        <h1 style="color: goldenrod;" font-family:'Pyidaungsu', sans-serif;">
+          စည်းမျဉ်းများ။
+        </h1>
+        <p>အတန်းအလိုက် ပါဝင်ယှဉ်ပြိုင်ရမည့် ပြိုင်ပွဲအမျိုးအစားများနှင့် လိုက်နာရမည့် သတ်မှတ်ချက်များ။</p>
+      </div>
+    </div>
+
+    <div class="nct-rules-grid">
+
+      <!-- PRIMARY LEVEL -->
+      <article class="nct-rules-card" data-reveal style="--d:.15s">
+
+        <div class="nct-rules-card-header">
+          <div class="nct-rules-icon">01</div>
+          <div>
+            <span class="nct-rules-label">PRIMARY LEVEL</span>
+            <h3>မူလတန်းအဆင့်</h3>
+          </div>
+        </div>
+
+        <div class="nct-rules-divider"></div>
+
+        <p class="nct-rules-intro">
+          အောက်ပါ ပြိုင်ပွဲအမျိုးအစား နှစ်မျိုးအနက်မှ
+          မိမိနှစ်သက်ရာကို ရွေးချယ်ယှဉ်ပြိုင်နိုင်သည်။
+        </p>
+
+        <div class="nct-event" data-reveal style="--d:.3s">
+          <div class="nct-event-number">01</div>
+          <div class="nct-event-content">
+            <span class="nct-event-tag">SKILLS COMPETITION</span>
+            <h4>ပွဲစဉ် (၁) — Skills Competition ပြိုင်ပွဲ</h4>
+            <p>Digital Creativity or other Skills up: စစ်ဆေးအကဲဖြတ်မည်။</p>
+          </div>
+        </div>
+
+        <div class="nct-event" data-reveal style="--d:.45s">
+          <div class="nct-event-number">02</div>
+          <div class="nct-event-content">
+            <span class="nct-event-tag">SCRATCH CODING</span>
+            <h4>ပွဲစဉ် (၂) — Scratch Coding ပြိုင်ပွဲ</h4>
+            <p>Asian Cyber kid ပြိုင်ပွဲအတွက် အခြေခံကောင်းစေရန် Scratch Coding စစ်ဆေးအကဲဖြတ်မည်။</p>
+          </div>
+        </div>
+
+        <div class="nct-rule-note" data-reveal style="--d:.6s">
+          <span class="nct-rule-note-icon">!</span>
+          <div>
+            <strong>မှတ်ချက်</strong>
+            <p>ပွဲစဉ် (၁) နှင့် ပွဲစဉ် (၂) အနက်မှ နှစ်သက်ရာ ပြိုင်ပွဲအမျိုးအစား ၁ မျိုးကိုသာ ပါဝင်ယှဉ်ပြိုင်ရမည်။</p>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- MIDDLE / HIGH / TEACHER -->
+      <article class="nct-rules-card nct-rules-advanced" data-reveal style="--d:.3s">
+
+        <div class="nct-rules-card-header">
+          <div class="nct-rules-icon">02</div>
+          <div>
+            <span class="nct-rules-label">MIDDLE · HIGH SCHOOL · TEACHER</span>
+            <h3>လယ်တန်း၊ အထက်တန်း နှင့် ဆရာအဆင့်</h3>
+          </div>
+        </div>
+
+        <div class="nct-rules-divider"></div>
+
+        <p class="nct-rules-intro">
+          သတ်မှတ်ထားသော ခေါင်းစဉ်များကို အခြေခံ၍ Website ရေးသားယှဉ်ပြိုင်ရမည်။
+        </p>
+
+        <div class="nct-website-event" data-reveal style="--d:.45s">
+          <span class="nct-website-tag">WEB DEVELOPMENT COMPETITION</span>
+          <div class="nct-website-icon">
+            <img src="assets/images/Html.jpg" alt="HTML logo" width="30" style="color: white;">
+            <img src="assets/images/Css.jpg" alt="CSS logo" width="30" style="color: white;">
+            <img src="assets/images/Js.jpg" alt="JS logo" width="30" style="color: white;">
+
+          </div>
+
+
+
+          <h4>Webpage / Website ရေးသားယှဉ်ပြိုင်ပွဲ။</h4>
+          <p>သင်ရိုးညွှန်းတမ်းနှင့် ကိုက်ညီပြီး သင်ကြားရေးအထောက်အကူဖြစ်ခြင်း၊ နည်းပညာကျွမ်းကျင်မှုနှင့် Presentation
+            Skills ကျွမ်းကျင်မှုကို စစ်ဆေးအကဲဖြတ်မည်။</p>
+        </div>
+
+        <div class="nct-criteria" data-reveal style="--d:.6s">
+          <span class="nct-criteria-title">အကဲဖြတ်မည့် အချက်များ</span>
+
+          <div class="nct-criteria-item" style="--d:.7s">
+            <span>✓</span> သင်ရိုးညွှန်းတမ်းနှင့် ကိုက်ညီမှု
+          </div>
+          <div class="nct-criteria-item" style="--d:.85s">
+            <span>✓</span> သင်ကြားရေးအထောက်အကူဖြစ်မှု
+          </div>
+          <div class="nct-criteria-item" style="--d:1s">
+            <span>✓</span> နည်းပညာကျွမ်းကျင်မှု
+          </div>
+          <div class="nct-criteria-item" style="--d:1.15s">
+            <span>✓</span> Presentation Skills
+          </div>
+        </div>
+
+        <div class="nct-rule-note" data-reveal style="--d:1.25s">
+          <span class="nct-rule-note-icon">!</span>
+          <div>
+            <strong>မှတ်ချက်</strong>
+            <p>အတန်း/အဆင့်အလိုက် သတ်မှတ်ထားသော ခေါင်းစဉ်များအနက် မဲစနစ်ဖြင့်ရွေးချယ်၍ ကျရာ ခေါင်းစဉ်ကို Website
+              ရေးသားယှဉ်ပြိုင်ရမည်။</p>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+  <script>
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    document.addEventListener('DOMContentLoaded', function () {
+      var els = document.querySelectorAll('[data-reveal], .nct-criteria');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+      els.forEach(function (el) { io.observe(el); });
+    });
+
+    /* ============================================================
+       RANDOM-TIME FLASH SHINE (independent per photo)
+    ============================================================ */
+    (function () {
+      var MIN_DELAY = 1500;
+      var MAX_DELAY = 6000;
+
+      function rand(min, max) { return Math.random() * (max - min) + min; }
+
+      function flashPhoto(photo) {
+        var shine = photo.querySelector('.nct-photo-shine');
+        if (!shine) return;
+
+        shine.classList.remove('is-flashing');
+        void shine.offsetWidth;
+        shine.classList.add('is-flashing');
+
+        photo.classList.remove('is-flash');
+        void photo.offsetWidth;
+        photo.classList.add('is-flash');
+
+        setTimeout(function () { flashPhoto(photo); }, rand(MIN_DELAY, MAX_DELAY));
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.nct-photo').forEach(function (photo, i) {
+          setTimeout(function () { flashPhoto(photo); }, rand(800, 2500) + i * 900);
+        });
+      });
+    })();
+
+    /* ============================================================
+       MOUSE PARALLAX + 3D TILT on the floating photos
+    ============================================================ */
+    (function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || window.matchMedia('(pointer: coarse)').matches) return;
+
+      var hero = document.querySelector('.nct-hero');
+      var photos = document.querySelectorAll('.nct-photo');
+      if (!hero || !photos.length) return;
+
+      var raf = null;
+
+      hero.addEventListener('mousemove', function (e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = null;
+          var rect = hero.getBoundingClientRect();
+          var px = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          var py = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+          photos.forEach(function (photo) {
+            var depth = parseFloat(photo.getAttribute('data-parallax')) || 0;
+            var inner = photo.querySelector('.nct-photo-inner');
+            if (!inner) return;
+
+            var tx = px * depth * 0.4;
+            var ty = py * Math.abs(depth) * 0.25;
+            var rotY = px * (depth > 0 ? 6 : -6);
+            var rotX = -py * 4;
+
+            inner.style.transform =
+              'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) ' +
+              'rotateX(' + rotX.toFixed(1) + 'deg) ' +
+              'rotateY(' + rotY.toFixed(1) + 'deg)';
+          });
+        });
+      });
+
+      hero.addEventListener('mouseleave', function () {
+        photos.forEach(function (photo) {
+          var inner = photo.querySelector('.nct-photo-inner');
+          if (inner) inner.style.transform = '';
+        });
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
